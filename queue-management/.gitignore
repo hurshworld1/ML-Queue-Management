@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+!.env.example
+test_queue.db
+roi_config.json
+# Pictures from the camera can contain people, so they never belong in git
+test_frame.jpg
+start_log.txt
+
+# Real data stays on your computer
+data/
+*.db

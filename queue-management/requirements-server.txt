@@ -1,0 +1,10 @@
+# Everything the website needs online. Camera packages are left out on purpose:
+# they are very large, and a server has no webcam.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+sqlalchemy>=2.0
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0
+numpy>=1.26
+scikit-learn>=1.4

@@ -1,0 +1,19 @@
+# Render reads this file and sets up the website for you.
+services:
+  - type: web
+    name: queuevision
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./queue-management/Dockerfile
+    dockerContext: ./queue-management
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CAMERA_KEY
+        generateValue: true
+      - key: DATABASE_URL  # the connection string from neon.com
+        sync: false

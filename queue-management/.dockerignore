@@ -1,0 +1,10 @@
+**/node_modules
+**/__pycache__
+**/dist
+.env
+*.db
+*.jpg
+*.pt
+data
+tests
+start_log.txt
