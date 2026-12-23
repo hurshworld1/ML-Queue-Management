@@ -1,21 +1,24 @@
 import { Camera, PencilRuler, ShieldCheck, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLive } from "../live";
+import BrowserCamera from "./BrowserCamera";
 import api, { getToken, socketUrl } from "../services/api";
 function ConnectCamera() {
   const { queues, say } = useLive(), [key, setKey] = useState(""), [qid, setQid] = useState(""), [show, setShow] = useState(false);
   useEffect(() => { api.get("/camera/connection").then((c) => setKey(c.key)).catch(() => {}); }, []);
   const q = qid || queues[0]?.queue_id || 1, cmd = (k) => `..\\venv\\Scripts\\python.exe run.py connect --url ${location.origin} --queue-id ${q} --key ${k}`;
   const watching = queues.filter((x) => x.source === "camera");
-  return <div className="stack"><h1>Camera</h1><section className="panel stack"><h2>Connect a camera</h2><p className="soft">Run this on the computer that has the camera. It counts people there and sends only the numbers. The picture never leaves that computer.</p>
+  return <><section className="panel stack"><h2>Use the Python program instead</h2><p className="soft">For a camera that must keep counting with no browser open. It counts people there and sends only the numbers. The picture never leaves that computer.</p>
     <label className="field" style={{ maxWidth: 320 }}>Queue to watch<select value={q} onChange={(e) => setQid(+e.target.value)}>{queues.map((x) => <option key={x.queue_id} value={x.queue_id}>{x.queue_name}</option>)}</select></label>
     <ol style={{ paddingLeft: 20 }}><li>Open the project in VS Code and choose Terminal, then New Terminal.</li><li>Enter <b>cd queue-management</b></li><li>Paste this command and press Enter.</li></ol>
     <pre className="cmd">{cmd(show ? key : "••••••••")}</pre>
     <div className="row"><button className="btn main" disabled={!key} onClick={() => navigator.clipboard.writeText(cmd(key)).then(() => say("Command copied."), () => { setShow(true); say("Copying is blocked here. Select the text and copy it."); })}>Copy command</button><button className="btn" onClick={() => setShow(!show)}>{show ? "Hide key" : "Show key"}</button></div>
     <p className="soft small">Anyone with this key can send counts, so keep it private.</p>{!key && <div className="note">No camera key is set. Add CAMERA_KEY to the website's settings.</div>}</section>
-    <section className="panel stack"><h2>Connected cameras</h2>{watching.map((x) => <div className="row" key={x.queue_id}><b>{x.queue_name}</b><span className={`pill ${x.camera_offline ? "high" : "low"}`}>{x.camera_offline ? "Not sending" : "Sending"}</span></div>)}{!watching.length && <p className="soft">No camera has connected yet.</p>}</section></div>;
+    <section className="panel stack"><h2>Connected cameras</h2>{watching.map((x) => <div className="row" key={x.queue_id}><b>{x.queue_name}</b><span className={`pill ${x.camera_offline ? "high" : "low"}`}>{x.camera_offline ? "Not sending" : "Sending"}</span></div>)}{!watching.length && <p className="soft">No camera has connected yet.</p>}</section></>;
 }
-export default function CameraPage() { return useLive().hosted ? <ConnectCamera /> : <LocalCamera />; }
+export default function CameraPage() { const { hosted, simulation } = useLive(), [more, setMore] = useState(false);
+  if (!hosted) return <LocalCamera />;
+  return <div className="stack"><h1>Camera</h1>{simulation.running && <div className="note">Stop the simulation before starting the camera.</div>}<BrowserCamera /><div><button className="btn sm" onClick={() => setMore(!more)}>{more ? "Hide other ways to connect" : "Other ways to connect a camera"}</button></div>{more && <ConnectCamera />}</div>; }
 function LocalCamera() {
   const { queues, act, simulation } = useLive(), [s, setS] = useState({ status: "stopped" }), [img, setImg] = useState(null), [qid, setQid] = useState(""), [cam, setCam] = useState(0);
   const [zones, setZones] = useState([]), [draw, setDraw] = useState(null), [points, setPoints] = useState([]);

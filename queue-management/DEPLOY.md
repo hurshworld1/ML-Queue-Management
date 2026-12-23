@@ -8,12 +8,17 @@ Your computer + webcam  ---- numbers only ---->  Website  ---->  Everyone's phon
 
 ## 1. Upload to GitHub
 
-In VS Code, open the outer **ML queue management** folder.
+Double-click **UPLOAD-TO-GITHUB.bat** in the outer folder. It stops tracking a personal photo, a database and thousands of extra files, then uploads the rest.
 
-1. Click the **Source Control** icon on the left.
-2. Point at **Changes** and click the **+** (Stage All Changes). Without this, only part of the project is uploaded.
-3. Type a message such as `Prepare for deployment` and click **Commit**.
-4. Click **Sync Changes** or **Push**.
+To do the same by hand, in the VS Code terminal, in the outer **ML queue management** folder, enter these one at a time. They do not delete anything from your computer.
+
+```powershell
+git rm -r -q --cached queue-management/frontend/node_modules
+git rm -q --cached queue-management/test_frame.jpg queue-management/data/queue_management.db
+git add .
+git commit -m "Prepare QueueVision for deployment"
+git push
+```
 
 **Keep the repository private.** Older versions in its history still contain the photo. Visitors to the website cannot see the repository.
 
@@ -38,7 +43,9 @@ In VS Code, open the outer **ML queue management** folder.
 
 ## 5. Connect the camera
 
-Go to **Admin > Camera**, choose the queue, and copy the command shown. Run it in the terminal on the computer that has the camera, inside `queue-management`. Keep that window open while the queue is running.
+Go to **Admin > Camera**, choose the queue and click **Start camera**. Allow the camera when the browser asks, and keep the page open. This works on a laptop or phone.
+
+For a camera that must run with no browser open, choose **Other ways to connect a camera** and copy the command shown. Run it in the terminal on the computer that has the camera, inside `queue-management`. Keep that window open while the queue is running.
 
 No camera? Staff can press **Add person** and **Call next** on any phone.
 

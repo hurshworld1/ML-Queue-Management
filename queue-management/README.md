@@ -86,6 +86,8 @@ The camera ignores people shown in photos and on screens:
 1. Anyone whose outline is inside a detected phone, laptop, TV or book is ignored.
 2. A photo moves as one flat piece, even when it is waved. A body bends and sways. Nobody is counted until they move like a body, so a real person can take a few seconds to be counted, and longer if they stand very still.
 
+On the live website the same detector runs inside the browser (`frontend/src/vision/`), so **Admin > Camera > Start camera** works on a laptop or phone with nothing to install.
+
 One webcam cannot make this perfect. A video on a screen whose edges are outside the picture, or that is not recognised as a screen, can still be counted.
 
 Camera pictures stay in memory and are never saved.
