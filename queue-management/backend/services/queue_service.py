@@ -337,6 +337,7 @@ class QueueStateManager:
                 "service_time_variability": round(features["service_time_variability"], 1),
                 "model_agreement": p["model_agreement"],
                 "source": s.source,
+                "methods": {m: minutes(p[f"{m}_pred"]) for m in self.predictor.MODELS},
                 "camera_offline": s.source == "camera" and now - s.updated > 30,
             }
 
@@ -420,7 +421,7 @@ class QueueStateManager:
             self.predictor.load_dict(data)
             recent = self.clock() - data.get("saved_at", 0) < 1800
             for qid, state in self.states.items():
-                for t in data.get("service", {}).get(str(qid), []):
+                for t in (t for t in data.get("service", {}).get(str(qid), []) if t >= 8):
                     state.service.record(t, self.clock())
                 # After a quick restart, carry on with the same line
                 if recent and data.get("counts", {}).get(str(qid)):

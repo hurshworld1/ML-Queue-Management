@@ -14,6 +14,7 @@ from typing import Dict, List
 from backend import config
 
 MIN_VISIT = 4.0          # seconds. Shorter sightings are flicker or people walking past
+MIN_SERVICE = 8.0        # nobody is really served faster than this
 DETECTIONS_PER_SECOND = 8
 
 
@@ -242,8 +243,11 @@ class CameraStream:
                 seconds = visit
                 if self._last_departure and person["since"] < self._last_departure:
                     seconds = min(visit, (now - self._last_departure) * max(1, state.open_counters))
-                self._waited(qid, person, max(0.0, visit - seconds))
+                if seconds >= MIN_SERVICE:
+                    self._waited(qid, person, max(0.0, visit - seconds))
             self._last_departure = now
+            if seconds < MIN_SERVICE:
+                continue
             self.manager.finish_service(qid, seconds)
             self.on_event("service", {"queue_id": qid, "person": pid, "seconds": seconds, "end": now})
         self.manager.observe_count(qid, len(waiting))

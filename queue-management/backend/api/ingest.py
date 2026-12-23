@@ -53,7 +53,7 @@ def store_service_event(data: ServiceEventCreate, db: Session = Depends(get_db))
     event = ServiceEvent(**data.model_dump())
     db.add(event)
     db.commit()
-    if data.service_time:
+    if data.service_time and data.service_time >= 8:  # quicker than that is someone walking past
         state_manager.finish_service(data.queue_id, data.service_time)
     return {"status": "ok", "event_id": event.id}
 

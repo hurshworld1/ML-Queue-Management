@@ -52,4 +52,9 @@ async function look({ bmp, now, strict }) {
   }
   bmp.close(); postMessage({ type: "people", now, people: list, width: W, height: H });
 }
-onmessage = async ({ data }) => { try { data.type === "start" ? await start() : await look(data); } catch (e) { postMessage({ type: "error", message: String(e?.message || e) }); } };
+onmessage = async ({ data }) => { try { 
+  if (data.type === "start") return await start();
+  if (data.type === "look") await look(data);
+  // Timers in here keep running when the tab is in the background
+  setTimeout(() => postMessage({ type: "next" }), 90);
+  } catch (e) { postMessage({ type: "error", message: String(e?.message || e) }); } };
